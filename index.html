@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#10131b">
+  <title>Recall — Flashcard Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">R</div>
+      <div>
+        <p class="eyebrow">CODEALPHA • PROJECT 01</p>
+        <h1>Recall<span>.</span></h1>
+      </div>
+      <button class="icon-button" id="addTopBtn" aria-label="Add flashcard">＋</button>
+    </header>
+
+    <section class="welcome">
+      <p class="muted">YOUR PERSONAL STUDY SPACE</p>
+      <h2>Learn something<br><span>every day.</span></h2>
+      <p class="welcome-copy">Small steps. Strong memory. One card at a time.</p>
+    </section>
+
+    <section class="stats-grid" aria-label="Flashcard statistics">
+      <article class="stat-card"><span class="stat-label">TOTAL CARDS</span><strong id="totalCount">0</strong></article>
+      <article class="stat-card"><span class="stat-label">STUDY PROGRESS</span><strong id="progressCount">0%</strong></article>
+    </section>
+
+    <section class="study-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">STUDY SESSION</p><h3>Flashcards</h3></div>
+        <span class="counter" id="cardCounter">0 / 0</span>
+      </div>
+
+      <div class="flashcard" id="flashcard">
+        <div class="card-topline"><span id="cardSide">QUESTION</span><span class="spark">✦</span></div>
+        <div class="card-content">
+          <p id="cardText" class="card-text">Your first question is waiting.</p>
+          <p id="cardHint" class="card-hint">Add a flashcard to begin studying.</p>
+        </div>
+        <button class="show-answer" id="showAnswerBtn">Show answer <span>↗</span></button>
+      </div>
+
+      <div class="navigation">
+        <button class="secondary-button" id="prevBtn">← Previous</button>
+        <button class="primary-button" id="nextBtn">Next card →</button>
+      </div>
+      <div class="card-actions">
+        <button class="text-button" id="editBtn">✎ Edit card</button>
+        <button class="text-button danger-text" id="deleteBtn">⌫ Delete</button>
+      </div>
+    </section>
+
+    <section class="library-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR COLLECTION</p><h3>My cards</h3></div>
+        <button class="small-add" id="addLibraryBtn">＋ Add new</button>
+      </div>
+      <div id="cardList" class="card-list"></div>
+    </section>
+
+    <footer>Built with care · CodeAlpha App Development</footer>
+  </main>
+
+  <dialog id="cardDialog">
+    <form id="cardForm" method="dialog">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">CARD EDITOR</p><h3 id="dialogTitle">Create a card</h3></div>
+        <button type="button" class="icon-button close-button" id="closeDialogBtn">×</button>
+      </div>
+      <label for="questionInput">Question</label>
+      <textarea id="questionInput" rows="3" maxlength="240" placeholder="e.g. What does HTML stand for?" required></textarea>
+      <label for="answerInput">Answer</label>
+      <textarea id="answerInput" rows="4" maxlength="500" placeholder="Write a clear answer..." required></textarea>
+      <p class="form-error" id="formError" role="alert"></p>
+      <button class="primary-button save-button" id="saveBtn" type="submit">Save flashcard</button>
+    </form>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
